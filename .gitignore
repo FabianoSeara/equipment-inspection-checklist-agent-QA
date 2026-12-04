@@ -1,0 +1,6 @@
+__pycache__/
+*.db
+.sf/
+
+.pytest_cache/
+.qa/tmp/

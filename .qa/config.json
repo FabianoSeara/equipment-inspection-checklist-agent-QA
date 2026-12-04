@@ -1,0 +1,1 @@
+{"test_command": "python -m pytest test_operations.py --junitxml={junit}"}
