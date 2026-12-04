@@ -1,12 +1,14 @@
+import datetime
+
 import pytest
+
+import database
 from operations import (
     generate_hash,
     get_current_time,
-    register_inspection,
     list_inspections,
+    register_inspection,
 )
-import database
-import datetime
 
 
 # Fixture to set up the database tables before running the tests
