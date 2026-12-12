@@ -21,20 +21,24 @@ This project was born from my practical experience as a crane operator at a port
 ## Project Structure
 
 ```text
-equipment-inspection-checklist/
-├── main.py          # Terminal menu, login, and interaction screens
-├── operacoes.py     # Business logic (login, register inspection, list...)
-├── database.py      # SQLite connection and table creation
+equipment-inspection-checklist-agent-QA/
+├── main.py            # Terminal menu, login, and interaction screens
+├── operations.py      # Business logic (login, register inspection, list...)
+├── database.py        # SQLite connection and table creation
+├── test_operations.py # Automated tests for the QA Agent
+├── qa_agent/          # The QA Agent source code
+├── .qa/               # QA Agent memory (baseline, history)
+├── .github/           # CI/CD workflow for GitHub Actions
 └── README.md
 ```
 
 ## Data Model
 
-Three related tables:
+Three related tables
 
-- `inspetores` (inspectors) — name and registration number (hash) of those who can log into the system.
-- `inspecoes` (inspections) — general data of each inspection (machine, inspector, date, result).
-- `itens_inspecao` (inspection items) — each checklist item, linked to the corresponding inspection by foreign key (`inspecao_id`).
+- `inspectors` — name and registration hash of those who can log into the system.
+- `inspections` — general data of each inspection (machine_type, equipment_number, maintenance_inspector, datetime, final_result).
+- `inspection_items` — each checklist item (item_name, status, observation), linked to the corresponding inspection by foreign key (`inspection_id`).
 
 ## How to Run
 
@@ -46,14 +50,14 @@ cd equipment-inspection-checklist
 python main.py
 ```
 
-The database (`inspecoes.db`) is created automatically on the first run.
+The database (`inspections.db`) is created automatically on the first run.
 
 ### Registering an inspector
 
 There is no inspector registration screen yet, so add one before logging in for the first time (the registration number is used as the password and stored as a hash):
 
 ```bash
-python -c "import database, operacoes; database.criar_tabela_inspetores(); operacoes.cadastrar_inspetor('Fabiano', '22')"
+python -c "import database, operations; database.create_inspectors_table(); operations.register_inspector('Fabiano', '22')"
 ```
 
 Then log in with name `Fabiano` and registration number `22`.
